@@ -9,7 +9,7 @@ using DesigntechNotificationApp.Api.Services;
 using DesigntechNotificationApp.Shared.Models;
 	
 namespace DesigntechNotificationApp.Api.Controllers;
-
+ 
 [Route("api/[controller]")]
 [ApiController]
 public class AuthController : ControllerBase
