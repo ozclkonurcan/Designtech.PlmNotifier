@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DesigntechNotificationApp.Api/DesigntechNotificationApp.Api.csproj" />
+    <Project Path="src/DesigntechNotificationApp.Mobile/DesigntechNotificationApp.Mobile.csproj">
+      <Deploy Solution="Debug|*" />
+    </Project>
+    <Project Path="src/DesigntechNotificationApp.Shared/DesigntechNotificationApp.Shared.csproj" />
+  </Folder>
+</Solution>

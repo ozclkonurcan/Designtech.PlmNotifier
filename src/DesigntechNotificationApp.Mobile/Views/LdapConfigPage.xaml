@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DesigntechNotificationApp.Mobile.Views.LdapConfigPage"
+             BackgroundColor="#F5F5F5"
+             Title="LDAP Kurulumu">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,20,20,100" Spacing="20">
+
+            <Label Text="LDAP Sunucu Ayarları" FontSize="24" FontAttributes="Bold" TextColor="#333333" HorizontalOptions="Center" />
+
+            <Frame BackgroundColor="White" CornerRadius="12" HasShadow="False" BorderColor="#E0E0E0" Padding="20">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="1. Temel Bağlantı" FontSize="16" FontAttributes="Bold" TextColor="#007AFF" Margin="0,0,0,10"/>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="LDAP Sunucu IP/Domain" FontSize="14" FontAttributes="Bold" TextColor="#555555" />
+                        <Entry Text="{Binding Server}" Placeholder="ldap.company.com" Keyboard="Url" BackgroundColor="#F9FAFB" TextColor="#333333"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Port" FontSize="14" FontAttributes="Bold" TextColor="#555555" />
+                        <Entry Text="{Binding Port}" Placeholder="389" Keyboard="Numeric" BackgroundColor="#F9FAFB" TextColor="#333333"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Base DN" FontSize="14" FontAttributes="Bold" TextColor="#555555" />
+                        <Entry Text="{Binding BaseDN}" Placeholder="DC=company,DC=com" BackgroundColor="#F9FAFB" TextColor="#333333"/>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="White" CornerRadius="12" HasShadow="False" BorderColor="#E0E0E0" Padding="20">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="2. Yetkilendirme" FontSize="16" FontAttributes="Bold" TextColor="#007AFF" Margin="0,0,0,10"/>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="User DN (Opsiyonel)" FontSize="14" FontAttributes="Bold" TextColor="#555555" />
+                        <Entry Text="{Binding UserDN}" Placeholder="OU=Users,DC=company..." BackgroundColor="#F9FAFB" TextColor="#333333"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Admin DN" FontSize="14" FontAttributes="Bold" TextColor="#555555" />
+                        <Entry Text="{Binding AdminDN}" Placeholder="CN=admin,DC=company..." BackgroundColor="#F9FAFB" TextColor="#333333"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Admin Şifresi" FontSize="14" FontAttributes="Bold" TextColor="#555555" />
+                        <Entry Text="{Binding AdminPassword}" Placeholder="••••••••" IsPassword="True" BackgroundColor="#F9FAFB" TextColor="#333333"/>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <VerticalStackLayout Spacing="15" Margin="0,10,0,0">
+                <Button Text="Bağlantıyı Test Et" Command="{Binding TestConnectionCommand}"
+                        BackgroundColor="#FFA500" TextColor="White" HeightRequest="50" CornerRadius="8"
+                        IsVisible="{Binding IsTesting, Converter={StaticResource InverseBool}}"/>
+                <ActivityIndicator IsRunning="{Binding IsTesting}" IsVisible="{Binding IsTesting}" Color="#FFA500" />
+
+                <Button Text="Kaydet ve Devam Et" Command="{Binding SaveAndContinueCommand}"
+                        BackgroundColor="#007AFF" TextColor="White" HeightRequest="50" CornerRadius="8"
+                        IsVisible="{Binding IsSaving, Converter={StaticResource InverseBool}}"/>
+                <ActivityIndicator IsRunning="{Binding IsSaving}" IsVisible="{Binding IsSaving}" Color="#007AFF" />
+
+                <Button Text="İptal Et" Command="{Binding CancelCommand}"
+                        BackgroundColor="Transparent" TextColor="#DC2626" FontAttributes="Bold" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

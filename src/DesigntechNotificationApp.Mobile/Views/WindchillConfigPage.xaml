@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DesigntechNotificationApp.Mobile.Views.WindchillConfigPage"
+             BackgroundColor="#F5F5F5"
+             Title="Windchill Kurulumu">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,20,20,100" Spacing="20">
+
+            <Label Text="Windchill API Ayarları" FontSize="24" FontAttributes="Bold" TextColor="#333333" HorizontalOptions="Center" />
+            <Label Text="Work Items API bağlantı bilgilerini girin" FontSize="14" TextColor="#666666" HorizontalOptions="Center" Margin="0,0,0,10" />
+
+            <Frame BackgroundColor="White" CornerRadius="12" HasShadow="False" BorderColor="#E0E0E0" Padding="20">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="1. Sunucu Bilgileri" FontSize="16" FontAttributes="Bold" TextColor="#007AFF" Margin="0,0,0,10"/>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Windchill Base URL *" FontSize="14" FontAttributes="Bold" TextColor="#555555" />
+                        <Entry Text="{Binding BaseUrl}" Placeholder="http://windchill-server.com" Keyboard="Url" BackgroundColor="#F9FAFB" TextColor="#333333"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Work Items Endpoint" FontSize="14" FontAttributes="Bold" TextColor="#555555" />
+                        <Entry Text="{Binding WorkItemsEndpoint}" Placeholder="/Windchill/servlet/odata..." BackgroundColor="#F9FAFB" TextColor="#333333"/>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="White" CornerRadius="12" HasShadow="False" BorderColor="#E0E0E0" Padding="20">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="2. İstek Kuralları" FontSize="16" FontAttributes="Bold" TextColor="#007AFF" Margin="0,0,0,10"/>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                        <VerticalStackLayout Spacing="5" Grid.Column="0">
+                            <Label Text="Timeout (sn)" FontSize="14" FontAttributes="Bold" TextColor="#555555" />
+                            <Entry Text="{Binding Timeout}" Placeholder="30" Keyboard="Numeric" BackgroundColor="#F9FAFB" TextColor="#333333"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="5" Grid.Column="1">
+                            <Label Text="Max Results" FontSize="14" FontAttributes="Bold" TextColor="#555555" />
+                            <Entry Text="{Binding MaxResults}" Placeholder="50" Keyboard="Numeric" BackgroundColor="#F9FAFB" TextColor="#333333"/>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="CSRF Nonce (Opsiyonel)" FontSize="14" FontAttributes="Bold" TextColor="#555555" />
+                        <Entry Text="{Binding CsrfNonce}" Placeholder="CSRF token" BackgroundColor="#F9FAFB" TextColor="#333333"/>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <VerticalStackLayout Spacing="15" Margin="0,10,0,0">
+                <Button Text="Kaydet ve Test Et" Command="{Binding SaveConfigAndTestCommand}"
+                        BackgroundColor="#007AFF" TextColor="White" HeightRequest="50" CornerRadius="8"
+                        IsVisible="{Binding IsLoading, Converter={StaticResource InverseBool}}"/>
+
+                <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" Color="#007AFF" />
+
+                <Button Text="İptal Et" Command="{Binding CancelCommand}"
+                        BackgroundColor="Transparent" TextColor="#DC2626" FontAttributes="Bold" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

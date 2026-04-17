@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DesigntechNotificationApp.Mobile.Views.TestConnectionsPage"
+             BackgroundColor="#F5F5F5"
+             Title="Bağlantı Testleri">
+
+    <VerticalStackLayout Padding="20" Spacing="25" VerticalOptions="Center">
+
+        <Label Text="Bağlantı Testleri" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+        <Label Text="Yapılandırılan bağlantıları kontrol ediyoruz" TextColor="#666666" HorizontalOptions="Center" />
+
+        <Frame BackgroundColor="White" CornerRadius="12" Padding="15" HasShadow="False" BorderColor="#E0E0E0">
+            <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                <Label Text="⏳" FontSize="24" VerticalOptions="Center">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding LdapStatus}" Value="1">
+                            <Setter Property="Text" Value="✅" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Label" Binding="{Binding LdapStatus}" Value="2">
+                            <Setter Property="Text" Value="❌" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+                <VerticalStackLayout>
+                    <Label Text="LDAP Sunucu Bağlantısı" FontAttributes="Bold" FontSize="16" />
+                    <Label Text="{Binding LdapMessage}" FontSize="13" TextColor="#666666" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </Frame>
+
+        <Frame BackgroundColor="White" CornerRadius="12" Padding="15" HasShadow="False" BorderColor="#E0E0E0">
+            <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                <Label Text="⏳" FontSize="24" VerticalOptions="Center">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding ApiStatus}" Value="1">
+                            <Setter Property="Text" Value="✅" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Label" Binding="{Binding ApiStatus}" Value="2">
+                            <Setter Property="Text" Value="❌" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+                <VerticalStackLayout>
+                    <Label Text="API Servis Bağlantısı" FontAttributes="Bold" FontSize="16" />
+                    <Label Text="{Binding ApiMessage}" FontSize="13" TextColor="#666666" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </Frame>
+
+        <VerticalStackLayout Spacing="15" Margin="0,20,0,0">
+            <Button Text="Tüm Bağlantıları Test Et" Command="{Binding TestAllCommand}"
+                    BackgroundColor="#007AFF" TextColor="White" HeightRequest="50" CornerRadius="8"
+                    IsVisible="{Binding IsTestingAll, Converter={StaticResource InverseBool}}"/>
+
+            <ActivityIndicator IsRunning="{Binding IsTestingAll}" IsVisible="{Binding IsTestingAll}" Color="#007AFF" />
+
+            <Button Text="Kurulumu Tamamla" Command="{Binding CompleteSetupCommand}"
+                    BackgroundColor="#28A745" TextColor="White" HeightRequest="50" CornerRadius="8"
+                    IsEnabled="{Binding IsTestingAll, Converter={StaticResource InverseBool}}"/>
+        </VerticalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>

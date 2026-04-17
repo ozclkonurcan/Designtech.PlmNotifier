@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DesigntechNotificationApp.Mobile.Views.ApiUrlPage"
+             xmlns:viewmodels="clr-namespace:DesigntechNotificationApp.Mobile.ViewModels"
+             BackgroundColor="#F5F5F5"
+             Title="API Kurulumu">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,40,20,20" Spacing="20">
+
+            <Label Text="API Sunucu Ayarları" FontSize="24" FontAttributes="Bold" TextColor="#333333" HorizontalOptions="Center" />
+            <Label Text="ASP.NET Core Web API sunucunuzun URL'ini girin" FontSize="16" TextColor="#666666" HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="0,0,0,10"/>
+
+            <Frame BackgroundColor="White" CornerRadius="12" HasShadow="False" BorderColor="#DDDDDD" Padding="20">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="API Base URL" FontSize="16" FontAttributes="Bold" TextColor="#555555" />
+                    <Entry Text="{Binding ApiUrl}" Placeholder="https://your-api-server.com" 
+                           Keyboard="Url" BackgroundColor="White" TextColor="#333333"
+                           IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}"/>
+                    <Label Text="Örnek: https://192.168.1.100:5001" FontSize="12" TextColor="#888888" FontAttributes="Italic" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="{Binding ErrorMessage}" TextColor="#DC2626" FontSize="14" HorizontalOptions="Center"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringHasValue}}"/>
+
+            <Button Text="Bağlantıyı Test Et ve Kaydet" Command="{Binding TestAndSaveCommand}"
+                    BackgroundColor="#007AFF" TextColor="White" HeightRequest="50" CornerRadius="8"
+                    IsVisible="{Binding IsBusy, Converter={StaticResource InverseBool}}"/>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#007AFF" HorizontalOptions="Center"/>
+
+            <Button Text="İptal Et" Command="{Binding CancelCommand}"
+                    BackgroundColor="Transparent" TextColor="#DC2626" FontAttributes="Bold"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DesigntechNotificationApp.Mobile.Views.WorkItemsPage"
+             xmlns:viewmodels="clr-namespace:DesigntechNotificationApp.Mobile.ViewModels"
+             xmlns:converters="clr-namespace:DesigntechNotificationApp.Mobile.Converters"
+             xmlns:models="clr-namespace:DesigntechNotificationApp.Shared.Models;assembly=DesigntechNotificationApp.Shared"
+             BackgroundColor="#F2F2F7"
+             Title="Panel">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:PriorityColorConverter x:Key="PriorityColor" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid>
+
+        <Grid RowDefinitions="110, *">
+
+            <Border Grid.Row="0" BackgroundColor="White" StrokeThickness="0" Margin="0,0,0,5">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.03"/>
+                </Border.Shadow>
+
+                <Grid ColumnDefinitions="*, Auto, Auto" Padding="20,40,20,15" VerticalOptions="End">
+                    <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                        <Label Text="Merhaba 👋" FontSize="14" TextColor="#8E8E93" />
+                        <Label Text="{Binding UserName}" FontSize="24" FontAttributes="Bold" TextColor="#1C1C1E" />
+                    </VerticalStackLayout>
+
+                    <HorizontalStackLayout Grid.Column="1" Grid.ColumnSpan="2" Spacing="12" VerticalOptions="Center">
+                        <Button Text="⚙️" FontSize="18" Command="{Binding OpenSettingsCommand}" WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="#F2F2F7" TextColor="Black" Padding="0"/>
+                        <Button Text="🚪" FontSize="18" Command="{Binding LogoutCommand}" WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="#FFEFEE" TextColor="#FF3B30" Padding="0"/>
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+
+            <RefreshView Grid.Row="1" IsRefreshing="{Binding IsRefreshing}" Command="{Binding LoadDataCommand}" RefreshColor="#007AFF">
+                <CollectionView ItemsSource="{Binding WorkItems}" SelectionMode="None">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="0" />
+                    </CollectionView.ItemsLayout>
+
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="15" Margin="0,100,0,0">
+                            <Label Text="📭" FontSize="70" HorizontalOptions="Center" />
+                            <Label Text="İş Emri Bulunamadı" FontSize="18" FontAttributes="Bold" TextColor="#3A3A3C" HorizontalOptions="Center" />
+                            <Label Text="Yeni iş emirleri geldiğinde burada görünecek." TextColor="#8E8E93" HorizontalOptions="Center" HorizontalTextAlignment="Center" Padding="40,0"/>
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:WorkItemDto">
+                            <ContentView Padding="15,8">
+                                <Border StrokeShape="RoundRectangle 16" StrokeThickness="0" BackgroundColor="White">
+                                    <Border.Shadow>
+                                        <Shadow Brush="#1C1C1E" Offset="0,4" Radius="12" Opacity="0.04" />
+                                    </Border.Shadow>
+
+                                    <Grid ColumnDefinitions="4, *">
+                                        <BoxView Grid.Column="0" BackgroundColor="{Binding Priority, Converter={StaticResource PriorityColor}}" />
+
+                                        <Grid Grid.Column="1" RowDefinitions="Auto, Auto, Auto" Padding="16">
+
+                                            <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,12">
+                                                <Label Grid.Column="0" Text="{Binding TaskName}" FontAttributes="Bold" FontSize="16" TextColor="#1C1C1E" LineBreakMode="TailTruncation" VerticalOptions="Center"/>
+
+                                                <Border Grid.Column="1" StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="#F2F2F7" Padding="10,4" VerticalOptions="Center">
+                                                    <Label Text="{Binding Priority}" TextColor="{Binding Priority, Converter={StaticResource PriorityColor}}" FontSize="11" FontAttributes="Bold" />
+                                                </Border>
+                                            </Grid>
+
+                                            <HorizontalStackLayout Grid.Row="1" Spacing="8" Margin="0,0,0,12">
+                                                <Label Text="📄" FontSize="14" VerticalOptions="Center"/>
+                                                <Label Text="{Binding Subject.SubjectName}" FontSize="14" TextColor="#3A3A3C" VerticalOptions="Center" LineBreakMode="TailTruncation"/>
+                                            </HorizontalStackLayout>
+
+                                            <Grid Grid.Row="2" ColumnDefinitions="*, Auto">
+                                                <HorizontalStackLayout Grid.Column="0" Spacing="5">
+                                                    <Label Text="Aktivite:" FontSize="12" TextColor="#8E8E93" />
+                                                    <Label Text="{Binding Activity.Name}" FontSize="12" TextColor="#8E8E93" FontAttributes="Bold" LineBreakMode="TailTruncation" MaximumWidthRequest="150"/>
+                                                </HorizontalStackLayout>
+
+                                                <Label Grid.Column="1" Text="{Binding CreatedOn, StringFormat='{0:dd MMM - HH:mm}'}" FontSize="12" TextColor="#8E8E93" />
+                                            </Grid>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </ContentView>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+        </Grid>
+
+        <Grid BackgroundColor="#D9F2F2F7" IsVisible="{Binding IsOffline}">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="20">
+                <Label Text="📡" FontSize="80" HorizontalOptions="Center" Opacity="0.5" />
+
+                <Label Text="Bağlantı Yok" 
+                       FontSize="24" 
+                       FontAttributes="Bold" 
+                       TextColor="#1C1C1E" 
+                       HorizontalOptions="Center"/>
+
+                <Label Text="API sunucusuna veya internete ulaşılamıyor. Lütfen bağlantınızı kontrol edin." 
+                       TextColor="#8E8E93" 
+                       FontSize="15"
+                       HorizontalTextAlignment="Center" 
+                       MaximumWidthRequest="280" />
+
+                <Button Text="Tekrar Dene" 
+                        Command="{Binding LoadDataCommand}" 
+                        CornerRadius="25" 
+                        BackgroundColor="#007AFF" 
+                        TextColor="White" 
+                        FontAttributes="Bold"
+                        WidthRequest="160"
+                        HeightRequest="50"
+                        Margin="0,15,0,0">
+                    <Button.Shadow>
+                        <Shadow Brush="#007AFF" Offset="0,4" Radius="10" Opacity="0.3"/>
+                    </Button.Shadow>
+                </Button>
+            </VerticalStackLayout>
+        </Grid>
+
+    </Grid>
+</ContentPage>
